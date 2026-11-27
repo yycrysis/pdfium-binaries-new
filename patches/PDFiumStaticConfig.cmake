@@ -6,7 +6,7 @@
 #   2. in your CMakeLists.txt, add
 #       find_package(PDFium)
 #   3. then link your executable with PDFium
-#       target_link_libraries(my_exe pdfium)
+#       target_link_libraries(my_exe pdfium_core)
 
 include(FindPackageHandleStandardArgs)
 
@@ -20,12 +20,12 @@ set(PDFium_VERSION "#VERSION#")
 
 if(WIN32)
   find_file(PDFium_LIBRARY
-        NAMES "pdfium.lib"
+        NAMES "pdfium_core.lib"
         PATHS "${CMAKE_CURRENT_LIST_DIR}"
         PATH_SUFFIXES "lib")
 
-  add_library(pdfium STATIC IMPORTED)
-  set_target_properties(pdfium
+  add_library(pdfium_core STATIC IMPORTED)
+  set_target_properties(pdfium_core
     PROPERTIES
     IMPORTED_LOCATION             "${PDFium_LIBRARY}"
     INTERFACE_INCLUDE_DIRECTORIES "${PDFium_INCLUDE_DIR};${PDFium_INCLUDE_DIR}/cpp"
@@ -38,12 +38,12 @@ if(WIN32)
   )
 else()
   find_library(PDFium_LIBRARY
-        NAMES "pdfium"
+        NAMES "pdfium_core"
         PATHS "${CMAKE_CURRENT_LIST_DIR}"
         PATH_SUFFIXES "lib")
 
-  add_library(pdfium STATIC IMPORTED)
-  set_target_properties(pdfium
+  add_library(pdfium_core STATIC IMPORTED)
+  set_target_properties(pdfium_core
     PROPERTIES
     IMPORTED_LOCATION             "${PDFium_LIBRARY}"
     INTERFACE_INCLUDE_DIRECTORIES "${PDFium_INCLUDE_DIR};${PDFium_INCLUDE_DIR}/cpp"
@@ -54,7 +54,7 @@ else()
   # consumer, so linking fails on _CFRelease, _CGBitmapContextCreate and
   # friends without them.
   if(APPLE)
-    set_property(TARGET pdfium APPEND PROPERTY
+    set_property(TARGET pdfium_core APPEND PROPERTY
       INTERFACE_LINK_LIBRARIES
         "-framework CoreFoundation"
         "-framework CoreGraphics"
